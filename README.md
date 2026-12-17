@@ -159,3 +159,5 @@ python -m pip install playwright==1.62.0
 python -m playwright install chromium
 python extensions/itinerary/browser_smoke.py
 ```
+
+![Actual browser capture of the offline itinerary planner and calculated schedule](extensions/itinerary/screenshot.png)
