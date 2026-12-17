@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {buildPlan,parseTime,formatTime} from './plan.mjs';
+test('travel and visit minutes are counted independently',()=>{const p=buildPlan([{name:'One',visit:30,travel:10},{name:'Two',visit:60,travel:20}],'09:00',120);assert.equal(p.total,120);assert.equal(p.remaining,0);assert.equal(p.rows[0].arrival,'09:10');assert.equal(p.end,'11:00')});
+test('day rollover and overrun',()=>{const p=buildPlan([{name:'Late',visit:120,travel:10}],'23:00',60);assert.equal(p.end,'Day +1 01:10');assert.equal(p.remaining,-70)});
+test('empty plan and boundary time',()=>{assert.equal(buildPlan([],'00:00',30).remaining,30);assert.equal(parseTime('23:59'),1439);assert.equal(formatTime(1440),'Day +1 00:00')});
+test('invalid inputs',()=>{for(const t of ['24:00','09:61','9:00',''])assert.throws(()=>parseTime(t));assert.throws(()=>buildPlan([{name:'',visit:30,travel:0}],'09:00',60));assert.throws(()=>buildPlan([{name:'A',visit:30.5,travel:0}],'09:00',60));assert.throws(()=>buildPlan(Array(21).fill({name:'A',visit:5,travel:0}),'09:00',60))});
