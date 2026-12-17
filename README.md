@@ -140,3 +140,22 @@ Open `index.html` in your browser (double-click it, or serve it with `python -m 
 ## License
 
 No license has been specified yet. Add a `LICENSE` file (for example MIT) before others reuse the code.
+
+## Offline itinerary planning extension
+
+A standalone HTML/CSS/JavaScript day-planning tool is available in [extensions/itinerary](extensions/itinerary). Enter your stops, estimated visit/travel durations, start time and available minutes; the tool calculates arrivals, departures and schedule overruns and exports JSON. It does not call the original AI service or use live travel information.
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1 --directory extensions/itinerary
+node --test extensions/itinerary/plan.test.mjs
+```
+
+Open http://127.0.0.1:8000. Start with the fictional sample stops; all time estimates are editable. Use the browser screenshot in the workflow artifact as a visual guide. The original ZIP archive remains unchanged.
+
+The browser smoke test exercises the running interface and captures a genuine PNG. In GitHub Actions, open the successful workflow run and download the `browser-screenshot` artifact. Reproduce with:
+
+```sh
+python -m pip install playwright==1.62.0
+python -m playwright install chromium
+python extensions/itinerary/browser_smoke.py
+```
